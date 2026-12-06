@@ -1,0 +1,32 @@
+/* 1. Hide the sidebar collapse button */
+[data-testid="stSidebarCollapseButton"],
+[data-testid="collapsedControl"] {
+    display: none !important;
+}
+
+/* 2. Stretch sidebar containers to full viewport height */
+[data-testid="stSidebarContent"] {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+[data-testid="stSidebarUserContent"] {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding-bottom: 1.5rem;
+}
+
+[data-testid="stSidebarUserContent"] > div:first-child,
+[data-testid="stSidebarUserContent"] [data-testid="stVerticalBlock"] {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+/* 3. Push the divider and everything below it (Clear Chat) to the bottom */
+[data-testid="stSidebarUserContent"] [data-testid="stElementContainer"]:has(hr),
+[data-testid="stSidebarUserContent"] .element-container:has(hr) {
+    margin-top: auto !important;
+}
